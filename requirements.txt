@@ -1,0 +1,8 @@
+Django
+gunicorn
+whitenoise
+pillow
+pandas
+openpyxl
+dj-database-url
+psycopg2-binary
