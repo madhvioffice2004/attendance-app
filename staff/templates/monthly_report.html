@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Monthly Report</title>
+
+<style>
+
+body{
+
+    background:#0f172a;
+
+    color:white;
+
+    font-family:Arial;
+
+    padding:20px;
+}
+
+.title{
+
+    font-size:32px;
+
+    margin-bottom:25px;
+}
+
+.card{
+
+    background:#1e293b;
+
+    border-radius:20px;
+
+    padding:20px;
+
+    margin-bottom:20px;
+}
+
+.name{
+
+    font-size:24px;
+
+    font-weight:bold;
+}
+
+.info{
+
+    margin-top:12px;
+
+    color:#94a3b8;
+
+    line-height:28px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="title">
+
+Monthly Attendance Report
+
+</div>
+
+
+{% for i in employees %}
+
+<div class="card">
+
+<div class="name">
+
+{{ i.name }}
+
+</div>
+
+
+<div class="info">
+
+Present Days:
+{{ i.present_days }}
+
+<br>
+
+Late Marks:
+{{ i.late_days }}
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</body>
+</html>

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+>
+
+<title>Dashboard</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+
+background:#0f172a;
+color:white;
+
+padding:20px;
+
+padding-bottom:100px;
+}
+
+.top{
+
+display:flex;
+align-items:center;
+justify-content:space-between;
+
+margin-bottom:25px;
+}
+
+.profile{
+
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.profile img{
+
+width:60px;
+height:60px;
+
+border-radius:50%;
+
+object-fit:cover;
+
+border:3px solid #3b82f6;
+}
+
+.name{
+
+font-size:22px;
+font-weight:bold;
+}
+
+.outlet{
+
+font-size:13px;
+color:#94a3b8;
+}
+
+.card{
+
+background:#1e293b;
+
+border-radius:25px;
+
+padding:20px;
+
+margin-bottom:20px;
+}
+
+.card-title{
+
+font-size:18px;
+
+margin-bottom:15px;
+
+color:#cbd5e1;
+}
+
+.time{
+
+font-size:28px;
+
+font-weight:bold;
+
+margin-bottom:5px;
+}
+
+.label{
+
+color:#94a3b8;
+font-size:14px;
+}
+
+.button-area{
+
+display:flex;
+gap:15px;
+margin-top:25px;
+}
+
+.btn{
+
+flex:1;
+
+height:55px;
+
+border:none;
+
+border-radius:18px;
+
+font-size:17px;
+
+font-weight:bold;
+
+color:white;
+
+cursor:pointer;
+}
+
+.checkin{
+
+background:#22c55e;
+}
+
+.checkout{
+
+background:#ef4444;
+}
+
+.menu{
+
+position:fixed;
+
+bottom:0;
+left:0;
+
+width:100%;
+
+background:#1e293b;
+
+display:flex;
+
+justify-content:space-around;
+
+padding:15px 0;
+}
+
+.menu a{
+
+color:white;
+
+text-decoration:none;
+
+font-size:14px;
+
+text-align:center;
+}
+
+.hidden{
+
+display:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="top">
+
+<div class="profile">
+
+{% if employee.photo %}
+
+<img
+src="{{ employee.photo.url }}"
+>
+
+{% else %}
+
+<img
+src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+>
+
+{% endif %}
+
+<div>
+
+<div class="name">
+
+{{ employee.name }}
+
+</div>
+
+<div class="outlet">
+
+{{ employee.outlet }}
+
+</div>
+
+</div>
+
+</div>
+
+<a
+href="/logout/"
+style="
+color:white;
+text-decoration:none;
+font-size:15px;
+"
+>
+
+Logout
+
+</a>
+
+</div>
+
+
+
+<div class="card">
+
+<div class="card-title">
+
+Today's Attendance
+
+</div>
+
+<div class="label">
+
+Check In
+
+</div>
+
+<div class="time">
+
+{% if checkin %}
+
+{{ checkin.date_time|time:"h:i A" }}
+
+{% else %}
+
+--
+
+{% endif %}
+
+</div>
+
+<br>
+
+<div class="label">
+
+Check Out
+
+</div>
+
+<div class="time">
+
+{% if checkout %}
+
+{{ checkout.date_time|time:"h:i A" }}
+
+{% else %}
+
+--
+
+{% endif %}
+
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<div class="card-title">
+
+Working Hours
+
+</div>
+
+<div class="time">
+
+{{ working_hours }}
+
+</div>
+
+</div>
+
+
+
+<div class="button-area">
+
+<button
+
+class="btn checkin"
+
+onclick="openCamera('checkin')"
+
+>
+
+Check In
+
+</button>
+
+
+<button
+
+class="btn checkout"
+
+onclick="openCamera('checkout')"
+
+>
+
+Check Out
+
+</button>
+
+</div>
+
+
+
+<input
+type="file"
+id="camera"
+accept="image/*"
+capture="user"
+class="hidden"
+>
+
+
+
+<div class="menu">
+
+<a href="/dashboard/">
+🏠<br>
+Home
+</a>
+
+<a href="/history/">
+📅<br>
+History
+</a>
+
+<a href="/profile/">
+👤<br>
+Profile
+</a>
+
+<a href="/holidays/">
+🎉<br>
+Holiday
+</a>
+
+</div>
+
+
+
+<script>
+
+let attendanceType = "";
+
+function openCamera(type){
+
+attendanceType = type;
+
+document
+.getElementById(
+"camera"
+)
+.click();
+
+}
+
+
+document
+.getElementById(
+"camera"
+)
+
+.addEventListener(
+
+"change",
+
+function(event){
+
+let file =
+event.target.files[0];
+
+if(!file){
+
+return;
+
+}
+
+navigator.geolocation.getCurrentPosition(
+
+function(position){
+
+let latitude =
+position.coords.latitude;
+
+let longitude =
+position.coords.longitude;
+
+
+let formData =
+new FormData();
+
+formData.append(
+"photo",
+file
+);
+
+formData.append(
+"type",
+attendanceType
+);
+
+formData.append(
+"latitude",
+latitude
+);
+
+formData.append(
+"longitude",
+longitude
+);
+
+
+fetch(
+
+"/save_attendance/",
+
+{
+
+method:"POST",
+
+body:formData
+
+}
+
+)
+
+.then(
+response => response.json()
+)
+
+.then(
+
+data => {
+
+alert(
+data.message
+);
+
+location.reload();
+
+}
+
+)
+
+.catch(
+
+error => {
+
+alert(
+"Upload Error"
+);
+
+}
+
+);
+
+}
+
+);
+
+}
+
+);
+
+</script>
+
+</body>
+</html>

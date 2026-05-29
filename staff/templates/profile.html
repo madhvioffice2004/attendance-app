@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Profile</title>
+
+<style>
+
+body{
+    background:#0f172a;
+    font-family:Arial;
+    color:white;
+    padding:20px;
+}
+
+.card{
+
+    background:#1e293b;
+
+    padding:25px;
+
+    border-radius:25px;
+}
+
+.title{
+
+    font-size:30px;
+    margin-bottom:25px;
+}
+
+.input{
+
+    width:100%;
+
+    height:55px;
+
+    margin-bottom:18px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:#334155;
+
+    color:white;
+
+    padding:15px;
+
+    font-size:16px;
+}
+
+textarea.input{
+
+    height:100px;
+}
+
+.button{
+
+    width:100%;
+
+    height:58px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-size:20px;
+
+    font-weight:bold;
+}
+
+img{
+
+    width:120px;
+    height:120px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    margin-bottom:20px;
+}
+
+.center{
+    text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="title">
+
+Profile
+
+</div>
+
+<form
+method="POST"
+enctype="multipart/form-data"
+>
+
+{% csrf_token %}
+
+<div class="center">
+
+{% if employee.photo %}
+
+<img src="{{ employee.photo.url }}">
+
+{% endif %}
+
+</div>
+
+
+<input
+type="file"
+name="photo"
+class="input"
+>
+
+
+<input
+type="text"
+name="name"
+value="{{ employee.name }}"
+placeholder="Name"
+class="input"
+>
+
+
+<input
+type="email"
+name="email"
+value="{{ employee.email }}"
+placeholder="Email"
+class="input"
+>
+
+
+<input
+type="date"
+name="dob"
+value="{{ employee.dob|date:'Y-m-d' }}"
+class="input"
+>
+
+
+<input
+type="text"
+name="aadhar"
+value="{{ employee.aadhar_number }}"
+placeholder="Aadhar Number"
+class="input"
+>
+
+
+<input
+type="text"
+name="bank_name"
+value="{{ employee.bank_name }}"
+placeholder="Bank Name"
+class="input"
+>
+
+
+<input
+type="text"
+name="bank_account"
+value="{{ employee.bank_account_number }}"
+placeholder="Bank Account Number"
+class="input"
+>
+
+
+<input
+type="text"
+name="ifsc"
+value="{{ employee.ifsc_code }}"
+placeholder="IFSC Code"
+class="input"
+>
+
+
+<textarea
+name="address"
+placeholder="Address"
+class="input"
+>{{ employee.address }}</textarea>
+
+
+<button
+type="submit"
+class="button"
+>
+
+Update Profile
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

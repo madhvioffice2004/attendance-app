@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>History</title>
+
+<style>
+
+body{
+
+    background:#0f172a;
+
+    color:white;
+
+    font-family:Arial;
+
+    padding:20px;
+}
+
+.card{
+
+    background:#1e293b;
+
+    padding:20px;
+
+    border-radius:20px;
+
+    margin-bottom:20px;
+}
+
+img{
+
+    width:100%;
+
+    border-radius:15px;
+
+    margin-top:15px;
+}
+
+.type{
+
+    font-size:22px;
+    font-weight:bold;
+}
+
+.time{
+
+    margin-top:10px;
+
+    color:#94a3b8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Attendance History</h1>
+
+<br>
+
+{% for i in records %}
+
+<div class="card">
+
+<div class="type">
+
+{{ i.attendance_type }}
+
+</div>
+
+<div class="time">
+
+{{ i.date_time }}
+
+</div>
+
+<div class="time">
+
+📍 {{ i.latitude }},
+{{ i.longitude }}
+
+</div>
+
+{% if i.photo %}
+
+<img src="{{ i.photo.url }}">
+
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+</body>
+</html>
